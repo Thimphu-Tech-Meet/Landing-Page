@@ -7,6 +7,8 @@ import { PhotoTile } from "@/components/photo-tile";
 import { site, weekly } from "@/lib/site";
 import { VenuePhoto } from "@/components/venue";
 import { SocialProof } from "@/components/social-proof";
+import { HostedEvents } from "@/components/hosted-events";
+import { Reviews } from "@/components/reviews";
 import { featuredWork } from "@/lib/projects";
 import { people } from "@/lib/people";
 
@@ -65,6 +67,9 @@ export default function HomePage() {
           <NextMeetupCard meetup={next} />
         </div>
       </section>
+
+      <HostedEvents priority />
+      <Reviews />
 
       <section id="work">
         <div className="wrap">
