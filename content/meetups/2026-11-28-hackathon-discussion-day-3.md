@@ -1,7 +1,7 @@
 ---
 title: "Hackathon discussion: day 3"
 date: "2026-11-28"
-attended: 9
+attended: 12
 photos:
   - src: "/Meetups/28-11-2026/Hackathon-Discussion-Day-3.jpeg"
     alt: "Nine people around a long table with laptops open, a screen on the wall behind them, and a selfie taken from the front left under wooden ceiling beams"
