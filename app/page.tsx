@@ -7,6 +7,9 @@ import { PhotoTile } from "@/components/photo-tile";
 import { site, weekly } from "@/lib/site";
 import { VenuePhoto } from "@/components/venue";
 import { SocialProof } from "@/components/social-proof";
+import { HostedEvents } from "@/components/hosted-events";
+import { Reviews } from "@/components/reviews";
+import { ScrollReveal } from "@/components/scroll-reveal";
 import { featuredWork } from "@/lib/projects";
 import { people } from "@/lib/people";
 
@@ -41,6 +44,7 @@ export default function HomePage() {
 
   return (
     <>
+      <ScrollReveal />
       <section className="hero">
         <div className="wrap grid">
           <div>
@@ -65,6 +69,9 @@ export default function HomePage() {
           <NextMeetupCard meetup={next} />
         </div>
       </section>
+
+      <HostedEvents priority />
+      <Reviews />
 
       <section id="work">
         <div className="wrap">
@@ -192,91 +199,26 @@ export default function HomePage() {
         <div className="wrap">
           <div className="eyebrow">Connect</div>
           <h2>Outside Bhutan?</h2>
-          <p className="connect-lede">
-            Two easy ways in: join the weekly chat, or bring something to share
-            with the room.
-          </p>
+          <p className="connect-lede">Two ways to be part of it from anywhere.</p>
 
           <div className="connect-intents">
             <a
               className="connect-intent"
               href={`mailto:${site.email}?subject=${encodeURIComponent("Join the chat")}`}
             >
-              <span className="eyebrow">Stay in the loop</span>
               <h3>Join the chat</h3>
-              <p>
-                Email us and we&apos;ll add you, so you hear what&apos;s happening
-                each week.
-              </p>
+              <p>Hear what&apos;s happening each week and get invited to events.</p>
               <span className="connect-intent-cta">Email to join →</span>
             </a>
             <a
               className="connect-intent connect-intent-primary"
               href={TALK_MAILTO}
             >
-              <span className="eyebrow">Share with the room</span>
-              <h3>Present a talk or idea</h3>
-              <p>
-                Casual Saturday slot, about 10–20 minutes over video. Opens your
-                email with a short template—title, what you&apos;ll show, and a
-                preferred date.
-              </p>
+              <h3>Share a talk</h3>
+              <p>10–20 minutes over video on a Saturday. Show what you&apos;re building.</p>
               <span className="connect-intent-cta">Propose a talk →</span>
             </a>
           </div>
-
-          <ul className="connect-offers">
-            <li>
-              <a
-                className="connect-offer"
-                href={`mailto:${site.email}?subject=${encodeURIComponent("Project feedback")}`}
-              >
-                <h3>Get project feedback</h3>
-                <p>Show what you&apos;re building and get honest notes from the room.</p>
-                <span>Ask for feedback →</span>
-              </a>
-            </li>
-            <li>
-              <a className="connect-offer" href="/contribute">
-                <h3>Publish a write-up</h3>
-                <p>Turn an idea into a markdown post on the site via pull request.</p>
-                <span>Write on the blog →</span>
-              </a>
-            </li>
-            <li>
-              <a
-                className="connect-offer"
-                href={`mailto:${site.email}?subject=${encodeURIComponent("Community partnership")}`}
-              >
-                <h3>Link communities</h3>
-                <p>Cross-post an event or run a joint session with your meetup.</p>
-                <span>Start a conversation →</span>
-              </a>
-            </li>
-          </ul>
-
-          <ul className="connect-channels" aria-label="Other ways to follow along">
-            <li>
-              <a href={site.luma} target="_blank" rel="noopener noreferrer">
-                Luma ↗
-              </a>
-              <span>Event calendar</span>
-            </li>
-            <li>
-              <a href={site.repo} target="_blank" rel="noopener noreferrer">
-                GitHub ↗
-              </a>
-              <span>Posts &amp; code</span>
-            </li>
-            <li>
-              <a href="/feed.xml">RSS</a>
-              <span>New writing</span>
-            </li>
-            <li>
-              <a href="#next-meetup">Join locally</a>
-              <span>Saturdays in Thimphu</span>
-            </li>
-          </ul>
         </div>
       </section>
     </>
