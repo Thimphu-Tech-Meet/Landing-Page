@@ -10,4 +10,4 @@ photos:
 
 Day three of the hackathon conversation, and the long table was full of open laptops again. The screen at the end of the room stayed on while the group kept working through the details.
 
-Good to see everyone back at the table for another round of planning.
+Good to see everyone back at the table for another round of planning. It was also our first time with members joining online alongside those in the room.
