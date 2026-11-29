@@ -1,53 +1,94 @@
+"use client";
+
+import { useEffect, useState } from "react";
 import { reviews } from "@/lib/reviews";
 import { hostedEvents } from "@/lib/events";
 
-/** Quotes from people who were in the room, each linked to their original post. */
+const ROTATE_MS = 8000;
+
+/**
+ * One quote at a time from people who were in the room, crossfading slowly.
+ * Rotation pauses on hover or focus and never runs under reduced motion.
+ */
 export function Reviews() {
+  const [active, setActive] = useState(0);
+  const [paused, setPaused] = useState(false);
+  const [reducedMotion, setReducedMotion] = useState(true);
+
+  useEffect(() => {
+    setReducedMotion(window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  }, []);
+
+  useEffect(() => {
+    if (paused || reducedMotion || reviews.length < 2) return;
+    const t = window.setTimeout(() => setActive((i) => (i + 1) % reviews.length), ROTATE_MS);
+    return () => window.clearTimeout(t);
+  }, [active, paused, reducedMotion]);
+
   if (reviews.length === 0) return null;
-  const eventTitle = (slug: string) =>
-    hostedEvents.find((e) => e.slug === slug)?.title;
+  const eventTitle = (slug: string) => hostedEvents.find((e) => e.slug === slug)?.title;
 
   return (
     <section id="reviews" className="reviews">
       <div className="wrap">
-        <div className="section-head">
-          <div>
-            <div className="eyebrow">In their words</div>
-            <h2>What people said after</h2>
-          </div>
-        </div>
-        <ul className="reviews-grid">
-          {reviews.map((r) => {
+        <div className="eyebrow">In their words</div>
+        <div
+          className="review-stage"
+          aria-roledescription="carousel"
+          aria-label="What people said"
+          aria-live={paused || reducedMotion ? "polite" : "off"}
+          onMouseEnter={() => setPaused(true)}
+          onMouseLeave={() => setPaused(false)}
+          onFocus={() => setPaused(true)}
+          onBlur={() => setPaused(false)}
+        >
+          {reviews.map((r, i) => {
             const about = eventTitle(r.event);
             return (
-              <li key={r.href}>
-                <figure className="review">
-                  <blockquote>
-                    <p>{r.quote}</p>
-                  </blockquote>
-                  <figcaption>
-                    <span className="review-avatar" aria-hidden="true">
-                      {initials(r.name)}
-                    </span>
-                    <span className="review-who">
-                      <b>{r.name}</b>
-                      <span>{r.role}</span>
-                      {about && <span className="mono plain">on “{about}”</span>}
-                    </span>
-                  </figcaption>
+              <figure
+                key={r.href}
+                className={`review${i === active ? " is-active" : ""}`}
+                aria-hidden={i !== active}
+              >
+                <blockquote>
+                  <p>{r.quote}</p>
+                </blockquote>
+                <figcaption>
+                  <b>{r.name}</b>
+                  <span>
+                    {r.role}
+                    {about && <> · {about}</>}
+                  </span>
                   <a
-                    className="review-source"
                     href={r.href}
                     target="_blank"
                     rel="noopener noreferrer"
+                    tabIndex={i === active ? 0 : -1}
                   >
                     Read on {r.source} ↗
                   </a>
-                </figure>
-              </li>
+                </figcaption>
+              </figure>
             );
           })}
-        </ul>
+        </div>
+
+        {reviews.length > 1 && (
+          <div className="review-picker" role="group" aria-label="Choose a quote">
+            {reviews.map((r, i) => (
+              <button
+                key={r.href}
+                type="button"
+                className="review-avatar"
+                aria-label={`Quote from ${r.name}`}
+                aria-pressed={i === active}
+                onClick={() => setActive(i)}
+              >
+                {initials(r.name)}
+              </button>
+            ))}
+          </div>
+        )}
       </div>
     </section>
   );

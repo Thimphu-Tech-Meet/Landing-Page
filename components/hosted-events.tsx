@@ -3,6 +3,7 @@ import { hostedEvents, type HostedEvent } from "@/lib/events";
 import { dateParts } from "@/lib/format";
 import { site } from "@/lib/site";
 import { EventGallery } from "@/components/event-gallery";
+import { EventTabs } from "@/components/event-tabs";
 
 const INVITE_MAILTO = `mailto:${site.email}?subject=${encodeURIComponent(
   "Invite me to the next event"
@@ -16,13 +17,24 @@ const SUGGEST_MAILTO = `mailto:${site.email}?subject=${encodeURIComponent(
 interface HostedEventsProps {
   /** Show the section intro and "all events" link (homepage only). */
   withIntro?: boolean;
+  /** Close with the "get an invite / suggest a guest" panel. */
+  withInvite?: boolean;
   /** Eager-load the first cover photo when the section is above the fold. */
   priority?: boolean;
 }
 
-/** Photo stories of evenings we hosted, each ending in a nudge to come to the next. */
-export function HostedEvents({ withIntro = true, priority = false }: HostedEventsProps) {
+/** Photo stories of evenings we hosted, one at a time. */
+export function HostedEvents({
+  withIntro = true,
+  withInvite = false,
+  priority = false,
+}: HostedEventsProps) {
   if (hostedEvents.length === 0) return null;
+
+  const labels = hostedEvents.map((e) => {
+    const { monthShort, year } = dateParts(e.date);
+    return { when: `${monthShort} ${year}`, title: e.title };
+  });
 
   return (
     <section id="events" className="hosted">
@@ -34,60 +46,46 @@ export function HostedEvents({ withIntro = true, priority = false }: HostedEvent
               <h2>
                 Big questions, <em>one warm room</em>
               </h2>
-              <p>
-                A few times a year we bring a guest to Thimphu and fill a room
-                with founders, students and the curious. Here&apos;s what those
-                nights looked like.
-              </p>
             </div>
             <Link href="/events">All events →</Link>
           </div>
         )}
 
-        <ol className="hosted-list">
+        <EventTabs labels={labels}>
           {hostedEvents.map((event, i) => (
-            <li key={event.slug}>
-              <EventStory event={event} flip={i % 2 === 1} priority={priority && i === 0} />
-            </li>
+            <EventStory key={event.slug} event={event} priority={priority && i === 0} />
           ))}
-        </ol>
+        </EventTabs>
 
-        <aside className="hosted-invite">
-          <div>
-            <h3>Want a seat at the next one?</h3>
-            <p>
-              Seats are small on purpose, so everyone gets time with the guest.
-              Drop us a line and we&apos;ll tell you first. Know someone the
-              room should meet? Suggest them.
-            </p>
-          </div>
-          <div className="hosted-invite-actions">
-            <a className="btn primary" href={INVITE_MAILTO}>
-              Get an invite
-            </a>
-            <a className="btn" href={SUGGEST_MAILTO}>
-              Suggest a guest
-            </a>
-          </div>
-        </aside>
+        {withInvite && (
+          <aside className="hosted-invite">
+            <div>
+              <h3>Want a seat at the next one?</h3>
+              <p>
+                Seats are small on purpose, so everyone gets time with the guest.
+                Drop us a line and we&apos;ll tell you first.
+              </p>
+            </div>
+            <div className="hosted-invite-actions">
+              <a className="btn primary" href={INVITE_MAILTO}>
+                Get an invite
+              </a>
+              <a className="btn" href={SUGGEST_MAILTO}>
+                Suggest a guest
+              </a>
+            </div>
+          </aside>
+        )}
       </div>
     </section>
   );
 }
 
-function EventStory({
-  event,
-  flip,
-  priority,
-}: {
-  event: HostedEvent;
-  flip: boolean;
-  priority: boolean;
-}) {
+function EventStory({ event, priority }: { event: HostedEvent; priority: boolean }) {
   const { day, monthShort, year } = dateParts(event.date);
 
   return (
-    <article className={`hosted-event${flip ? " is-flipped" : ""}`}>
+    <article className="hosted-event">
       <EventGallery title={event.title} photos={event.photos} priority={priority} />
 
       <div className="hosted-copy">
@@ -125,14 +123,11 @@ function EventStory({
           </ul>
         </div>
 
-        <div className="hosted-foot">
-          {event.turnout && <span className="mono plain">{event.turnout}</span>}
-          {event.post && (
-            <Link className="hosted-link" href={`/blog/${event.post}`}>
-              Read the story →
-            </Link>
-          )}
-        </div>
+        {event.post && (
+          <Link className="hosted-link" href={`/blog/${event.post}`}>
+            Read the story →
+          </Link>
+        )}
       </div>
     </article>
   );

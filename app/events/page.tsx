@@ -38,7 +38,7 @@ export default function EventsPage() {
         </div>
       </section>
 
-      <HostedEvents withIntro={false} priority />
+      <HostedEvents withIntro={false} withInvite priority />
       <Reviews />
 
       {others.length > 0 && (
