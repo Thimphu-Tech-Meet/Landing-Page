@@ -107,17 +107,11 @@ export function EventGallery({ title, photos, priority = false }: EventGalleryPr
         }}
       >
         {current && index !== null && (
-          <figure className="ev-viewer-frame">
+          <div className="ev-viewer-frame">
             <div className="ev-viewer-img">
               <Image src={current.src} alt={current.alt} fill sizes="100vw" />
             </div>
-            <figcaption>
-              <span className="mono plain">
-                {index + 1} / {total}
-              </span>
-              <span>{current.alt}</span>
-            </figcaption>
-          </figure>
+          </div>
         )}
         <button type="button" className="ev-viewer-btn ev-close" onClick={close} aria-label="Close photos">
           ×

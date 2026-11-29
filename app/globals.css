@@ -947,24 +947,10 @@ html:has(.ev-viewer[open]) { overflow: hidden; }
 .ev-viewer-frame {
   margin: 0;
   height: 100%;
-  display: grid;
-  grid-template-rows: minmax(0, 1fr) auto;
-  gap: 12px;
   padding: 60px 12px 18px;
 }
-.ev-viewer-img { position: relative; min-height: 0; }
+.ev-viewer-img { position: relative; height: 100%; }
 .ev-viewer-img img { object-fit: contain; }
-.ev-viewer figcaption {
-  display: flex;
-  gap: 12px;
-  justify-content: center;
-  align-items: baseline;
-  flex-wrap: wrap;
-  text-align: center;
-  font-size: 15px;
-  color: rgba(255, 255, 255, 0.85);
-}
-.ev-viewer figcaption .mono { color: rgba(255, 255, 255, 0.6); }
 .ev-viewer-btn {
   position: absolute;
   width: 44px;
