@@ -1,6 +1,13 @@
 import Link from "next/link";
 import { getIdeaPosts } from "@/lib/posts";
-import { countPhotos, coverPhoto, getNextMeetup, getPastMeetups, type Meetup } from "@/lib/meetups";
+import {
+  countPhotos,
+  coverPhoto,
+  getAllMeetups,
+  getNextMeetup,
+  getPastMeetups,
+  type Meetup,
+} from "@/lib/meetups";
 import { dateParts, formatDateWithWeekday } from "@/lib/format";
 import { PostList } from "@/components/post-list";
 import { PhotoTile } from "@/components/photo-tile";
@@ -33,14 +40,24 @@ const TALK_MAILTO = `mailto:${site.email}?subject=${encodeURIComponent(
 )}`;
 
 /**
- * Home restores the original hero + next-meetup card composition, with
- * work, recent meetups, people, writing, and connect layered below.
+ * Home: hero and next meetup, then hosted evenings, reviews, recent
+ * meetups, and elsewhere, followed by work, people, writing, and connect.
  */
 export default function HomePage() {
   const posts = getIdeaPosts();
+  const meetups = getAllMeetups();
   const past = getPastMeetups();
   const next = getNextMeetup();
   const photoCount = countPhotos(past);
+  const talkCount = meetups.reduce(
+    (sum, meetup) => sum + meetup.frontmatter.talks.length,
+    0
+  );
+  const countsLine = [
+    countLabel(meetups.length, "meetup", "meetups"),
+    countLabel(posts.length, "article", "articles"),
+    countLabel(talkCount, "talk", "talks"),
+  ].join(" · ");
 
   return (
     <>
@@ -72,37 +89,6 @@ export default function HomePage() {
 
       <HostedEvents priority />
       <Reviews />
-
-      <section id="work">
-        <div className="wrap">
-          <div className="section-head">
-            <h2>Projects &amp; explorations</h2>
-            <Link href="/ideas">All writing →</Link>
-          </div>
-          <div className="work-grid">
-            {featuredWork.map((item) => (
-              <article key={item.href} className="work-card">
-                <div className="eyebrow">{item.kind}</div>
-                <h3>
-                  <Link href={item.href}>{item.title}</Link>
-                </h3>
-                <p>{item.description}</p>
-                <div className="work-meta">
-                  {item.contributors && item.contributors.length > 0 && (
-                    <span className="mono plain">
-                      {item.contributors.join(", ")}
-                    </span>
-                  )}
-                  {item.status && <span className="tag">{item.status}</span>}
-                </div>
-                <Link className="work-link" href={item.href}>
-                  {item.linkLabel} →
-                </Link>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
 
       {past.length > 0 && (
         <section id="recent-meetups">
@@ -140,42 +126,53 @@ export default function HomePage() {
         </section>
       )}
 
+      <SocialProof />
+
+      <section id="work">
+        <div className="wrap">
+          <div className="section-head">
+            <h2>Projects &amp; explorations</h2>
+            <Link href="/ideas">All writing →</Link>
+          </div>
+          <div className="work-grid">
+            {featuredWork.map((item) => (
+              <article key={item.href} className="work-card">
+                <div className="eyebrow">{item.kind}</div>
+                <h3>
+                  <Link href={item.href}>{item.title}</Link>
+                </h3>
+                <p>{item.description}</p>
+                <div className="work-meta">
+                  {item.contributors && item.contributors.length > 0 && (
+                    <span className="mono plain">
+                      {item.contributors.join(", ")}
+                    </span>
+                  )}
+                  {item.status && <span className="tag">{item.status}</span>}
+                </div>
+                <Link className="work-link" href={item.href}>
+                  {item.linkLabel} →
+                </Link>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {people.length > 0 && (
         <section id="people">
           <div className="wrap">
             <div className="section-head">
-              <h2>People</h2>
+              <div>
+                <h2>People</h2>
+                <p className="people-counts">{countsLine}</p>
+              </div>
               <Link href="/contribute">Write with us →</Link>
             </div>
             <ul className="people-grid">
               {people.map((person) => (
                 <li key={person.name}>
-                  <a
-                    className="person-card"
-                    href={person.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    {person.avatar ? (
-                      <img
-                        className="person-avatar"
-                        src={person.avatar}
-                        alt=""
-                        width={56}
-                        height={56}
-                        loading="lazy"
-                        decoding="async"
-                      />
-                    ) : (
-                      <span className="person-avatar person-avatar-fallback" aria-hidden="true">
-                        {person.name.slice(0, 1)}
-                      </span>
-                    )}
-                    <span className="person-copy">
-                      <b>{person.name}</b>
-                      <span>{person.blurb}</span>
-                    </span>
-                  </a>
+                  <PersonCard person={person} />
                 </li>
               ))}
             </ul>
@@ -192,8 +189,6 @@ export default function HomePage() {
           <PostList posts={posts.slice(0, 3)} />
         </div>
       </section>
-
-      <SocialProof />
 
       <section id="connect" className="connect">
         <div className="wrap">
@@ -222,6 +217,54 @@ export default function HomePage() {
         </div>
       </section>
     </>
+  );
+}
+
+/**
+ * Singular or plural label for a count taken from content files.
+ */
+function countLabel(count: number, singular: string, plural: string): string {
+  return `${count} ${count === 1 ? singular : plural}`;
+}
+
+function PersonCard({ person }: { person: (typeof people)[number] }) {
+  const internal = person.href.startsWith("/");
+  const body = (
+    <>
+      {person.avatar ? (
+        <img
+          className="person-avatar"
+          src={person.avatar}
+          alt=""
+          width={56}
+          height={56}
+          loading="lazy"
+          decoding="async"
+        />
+      ) : (
+        <span className="person-avatar person-avatar-fallback" aria-hidden="true">
+          {person.name.slice(0, 1)}
+        </span>
+      )}
+      <span className="person-copy">
+        <b>{person.name}</b>
+        <span>{person.blurb}</span>
+      </span>
+    </>
+  );
+
+  if (internal) {
+    return (
+      <Link className="person-card" href={person.href}>
+        {body}
+      </Link>
+    );
+  }
+
+  return (
+    <a className="person-card" href={person.href} target="_blank" rel="noopener noreferrer">
+      {body}
+    </a>
   );
 }
 

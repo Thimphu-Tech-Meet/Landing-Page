@@ -385,6 +385,14 @@ section + section { border-top: 1px solid var(--line-2); }
   font-size: 15px;
   line-height: 1.45;
 }
+.people-counts {
+  margin: 6px 0 0;
+  font-family: var(--mono);
+  font-size: 13px;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--ink-3);
+}
 
 .posts-compact .post {
   grid-template-columns: 1fr;
@@ -1516,6 +1524,7 @@ html:has(.ev-viewer[open]) { overflow: hidden; }
 /* Contribute                                                         */
 /* ------------------------------------------------------------------ */
 .steps { display: grid; grid-template-columns: 1fr; gap: 14px; counter-reset: s; }
+.steps + .steps { margin-top: 32px; }
 .step {
   background: var(--surface);
   border: 1px solid var(--line);
@@ -1539,7 +1548,9 @@ html:has(.ev-viewer[open]) { overflow: hidden; }
   margin-bottom: 14px;
 }
 .step h3 { font-size: 20px; margin-bottom: 8px; }
+.step a { color: var(--accent); font-family: var(--display); font-weight: 600; }
 .step p { margin: 0; color: var(--ink-2); font-size: 16px; }
+.step p + p { margin-top: 10px; }
 .step pre {
   font-family: var(--mono);
   font-size: 13px;
@@ -1667,7 +1678,15 @@ footer.site .contact a.icon-only { padding: 8px 11px; }
 footer.site .contact a:hover { border-color: var(--accent); color: var(--accent); }
 footer.site .contact svg { width: 16px; height: 16px; flex: none; color: var(--ink-2); }
 footer.site .contact a:hover svg { color: inherit; }
-footer.site .built { font-size: 15px; color: var(--ink-3); text-align: center; white-space: normal; }
+footer.site .built {
+  display: grid;
+  gap: 4px;
+  justify-items: center;
+  font-size: 15px;
+  color: var(--ink-3);
+  text-align: center;
+}
+footer.site .built p { margin: 0; }
 footer.site .built a { color: var(--ink-2); font-family: var(--display); font-weight: 600; }
 footer.site .built a:hover { color: var(--accent); }
 
@@ -1697,7 +1716,7 @@ footer.site .built a:hover { color: var(--accent); }
     gap: 16px 24px;
     text-align: left;
   }
-  footer.site .built { text-align: right; white-space: nowrap; }
+  footer.site .built { justify-items: end; text-align: right; }
   .alife-demo {
     width: min(1120px, calc(100vw - 40px));
     margin-left: 50%;

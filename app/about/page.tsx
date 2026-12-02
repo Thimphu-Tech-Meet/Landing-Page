@@ -27,6 +27,57 @@ export default function AboutPage() {
           ideas, and learn together. The first session was in December 2025.
         </p>
 
+        <div className="section-head">
+          <h2>How this community works</h2>
+        </div>
+        <div className="steps">
+          <div className="step">
+            <h3>Saturday format</h3>
+            <p>
+              {weekly.day}, {weekly.time}, at the {weekly.place}. No sign-up,
+              just walk in. Some Saturdays there is a short talk; most weeks it
+              is a conversation around one laptop. From outside Thimphu, a talk
+              can be 10–20 minutes over video.
+            </p>
+            <p>
+              TODO: the site does not say how those two hours are ordered, or
+              whether the room stays open after the listed end time.
+            </p>
+          </div>
+          <div className="step">
+            <h3>How to contribute</h3>
+            <p>
+              An article, a meetup note, or an event write-up is one markdown
+              file on a <code>feature/</code> branch, opened as a pull request.
+              An organiser reviews it, then it goes live. To offer a Saturday
+              talk, <a href={`mailto:${site.email}`}>email a title</a>, or send
+              the topic, a preferred Saturday, and whether it is remote or in
+              person. The steps are on the <Link href="/contribute">contribute page</Link>.
+            </p>
+            <p>
+              TODO: the site does not say whether a talk is written up
+              afterwards, or who files the meetup note.
+            </p>
+          </div>
+          <div className="step">
+            <h3>How to host an event</h3>
+            <p>
+              Hosted evenings are separate from the Saturday meetup: a guest,
+              a topic, and a write-up on the <Link href="/events">Events</Link> page.
+              Anyone can propose and host one on{" "}
+              <a href={site.luma} target="_blank" rel="noopener noreferrer">
+                Luma
+              </a>
+              . There is no committee and no form on this site. The Events page
+              also has an email for suggesting a guest.
+            </p>
+            <p>
+              TODO: the site does not say what a host takes on — venue, guests,
+              or the write-up — after the Luma page.
+            </p>
+          </div>
+        </div>
+
         <div className="steps">
           <div className="step">
             <h3>What we talk about</h3>

@@ -62,10 +62,13 @@ export function SiteFooter() {
           </a>
         </div>
         <div className="built">
-          Built with <span aria-label="love">❤️</span> by{" "}
-          <a href={builtBy.href} target="_blank" rel="noopener noreferrer">
-            {builtBy.name}
-          </a>
+          <p>
+            Built with <span aria-label="love">❤️</span> by{" "}
+            <a href={builtBy.href} target="_blank" rel="noopener noreferrer">
+              {builtBy.name}
+            </a>
+          </p>
+          <p>Open source, with member contributions.</p>
         </div>
       </div>
     </footer>
