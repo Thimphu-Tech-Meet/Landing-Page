@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { reviews } from "@/lib/reviews";
 import { hostedEvents } from "@/lib/events";
 
@@ -51,13 +51,15 @@ export function Reviews() {
                 aria-hidden={i !== active}
               >
                 <blockquote>
-                  <p>{r.quote}</p>
+                  <p>
+                    <QuoteText text={r.quote} tabIndex={i === active ? undefined : -1} />
+                  </p>
                 </blockquote>
                 <figcaption>
                   <b>{r.name}</b>
                   <span>
                     {r.role}
-                    {about && <> · {about}</>}
+                    {about && r.showEvent !== false && <> · {about}</>}
                   </span>
                   <a
                     href={r.href}
@@ -92,6 +94,31 @@ export function Reviews() {
       </div>
     </section>
   );
+}
+
+/** Renders a quote, turning `[label](https://…)` into links. */
+function QuoteText({ text, tabIndex }: { text: string; tabIndex?: number }) {
+  const nodes: ReactNode[] = [];
+  const quoteLink = /\[([^\]]+)\]\((https:\/\/[^)\s]+)\)/g;
+  let last = 0;
+  for (const match of text.matchAll(quoteLink)) {
+    const index = match.index ?? 0;
+    if (index > last) nodes.push(text.slice(last, index));
+    nodes.push(
+      <a
+        key={index}
+        href={match[2]}
+        target="_blank"
+        rel="noopener noreferrer"
+        tabIndex={tabIndex}
+      >
+        {match[1]}
+      </a>
+    );
+    last = index + match[0].length;
+  }
+  if (last < text.length) nodes.push(text.slice(last));
+  return <>{nodes}</>;
 }
 
 function initials(name: string): string {
