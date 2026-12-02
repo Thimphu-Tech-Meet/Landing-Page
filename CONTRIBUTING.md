@@ -111,7 +111,7 @@ Write your idea here using normal markdown.
 
 #### Meetups (organisers)
 
-The **Meetups** page and the **Next meetup** card on the home page are built from `content/meetups/*.md`, one file per session. Only `title` and `date` are required; a meetup dated today or later becomes the "next meetup". Photos and short videos go under `public/Meetups/<month-year>/` and are listed in the frontmatter. Match the folder's capitalisation exactly in `src`: URLs are case-sensitive once deployed.
+The **Meetups** page and the **Next meetup** card on the home page are built from `content/meetups/*.md`, one file per session. Only `title` and `date` are required; a meetup dated after today becomes the "next meetup". A meetup dated today or earlier goes to Recent meetups. Photos and short videos go under `public/Meetups/<month-year>/` and are listed in the frontmatter. Match the folder's capitalisation exactly in `src`: URLs are case-sensitive once deployed.
 
 ```markdown
 ---
