@@ -6,7 +6,8 @@ import { todayIso } from "./format";
 /**
  * Meetups live in /content/meetups as one markdown file per session.
  * The body is the write-up; the frontmatter carries the facts.
- * A meetup dated today or later is the "next meetup" shown on the home page.
+ * A meetup dated after today is the "next meetup" shown on the home page;
+ * one dated today or earlier counts as already happened.
  */
 const MEETUPS_DIR = path.join(process.cwd(), "content", "meetups");
 
@@ -148,17 +149,17 @@ export function getAllMeetups(): Meetup[] {
     .sort((a, b) => b.frontmatter.date.localeCompare(a.frontmatter.date));
 }
 
-/** Meetups that have already happened (strictly before today), newest first. */
+/** Meetups that have already happened (today or earlier), newest first. */
 export function getPastMeetups(): Meetup[] {
   const today = todayIso();
-  return getAllMeetups().filter((m) => m.frontmatter.date < today);
+  return getAllMeetups().filter((m) => m.frontmatter.date <= today);
 }
 
-/** The soonest meetup dated today or later, or null if none is scheduled. */
+/** The soonest meetup dated after today, or null if none is scheduled. */
 export function getNextMeetup(): Meetup | null {
   const today = todayIso();
   const upcoming = getAllMeetups()
-    .filter((m) => m.frontmatter.date >= today)
+    .filter((m) => m.frontmatter.date > today)
     .sort((a, b) => a.frontmatter.date.localeCompare(b.frontmatter.date));
   return upcoming[0] ?? null;
 }
