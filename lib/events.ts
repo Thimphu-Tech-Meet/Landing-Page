@@ -47,7 +47,10 @@ export const hostedEvents: HostedEvent[] = [
     summary:
       "Can you teach an AI to meditate? Technologists, teachers, artists and students split into small tables to argue about responsible AI, culture and what Bhutan can offer the world.",
     guests: [
-      { name: "Dr. Tim Mullen", role: "Neuroscientist · Lionheart Ventures" },
+      {
+        name: "Dr. Tim Mullen",
+        role: "Neuroscientist · Lionheart Ventures, which backs startups such as Anthropic and Calm",
+      },
       { name: "Christopher Pitcher", role: "Innovation strategist" },
       { name: "Walker Barnard", role: "Grammy-winning cultural innovator" },
     ],
@@ -73,9 +76,9 @@ export const hostedEvents: HostedEvent[] = [
     date: "2025-10-02",
     venue: "Giku-na, Thimphu",
     summary:
-      "An honest hour on going from engineer to founder to investor, and what actually gets funded in AI, followed by an hour of founders and students trading notes.",
+      "Opened a gateway for Bhutan's tech community to Bangalore's startup ecosystem, covering deep-tech opportunities and funding.",
     guests: [
-      { name: "Vijaykrishna Shetty", role: "Founder, ThoughtGenesis & BreachX · Investor" },
+      { name: "Vijaykrishna Shetty", role: "Official Apple's partner for India · Investor" },
     ],
     turnout: "Sold out · 33 registered",
     photos: [

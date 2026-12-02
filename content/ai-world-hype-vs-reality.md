@@ -26,7 +26,7 @@ The chat was moderated by Kelden and ran from 6:30 to 7:30 PM, followed by an ho
 >
 > — Vijaykrishna Shetty, [original post](https://www.linkedin.com/feed/update/urn:li:ugcPost:7381338183701159937/)
 
-> "I recently went to an amazing session with Vijaykrishna Shetty and Kelden Dorji, which was really eye-opening and reminded me that we can't get lost in our own little world — there is a huge sea of opportunities out there."
+> "Then I recently went to an amazing session with [Vijaykrishna Shetty](https://www.linkedin.com/in/vijaykrishnashetty/) and [Kelden Dorji](https://www.linkedin.com/in/keldendraduldorji/), which was really eye-opening and made me realize that we can’t get lost in our own little world here; there is a huge sea of opportunities out there."
 >
 > — [Bishal Dhakal](https://www.linkedin.com/in/bishal-dhakal-582729204/), founder of Light WebX, [original post](https://www.linkedin.com/posts/bishal-dhakal-582729204_this-is-my-update-of-what-has-been-going-ugcPost-7382432269778620416-TZ40/)
 
