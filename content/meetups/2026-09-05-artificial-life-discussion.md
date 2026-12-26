@@ -1,6 +1,8 @@
 ---
 title: "Artificial life discussion"
 date: "2026-09-05"
+recap: artificial-life-discussion
+topics: ["artificial life", "Particle Life", "AI agents"]
 attended: 11
 talks:
   - title: "Artificial life: topics to explore"

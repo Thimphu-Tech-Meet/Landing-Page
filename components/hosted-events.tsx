@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { hostedEvents, type HostedEvent } from "@/lib/events";
 import { dateParts } from "@/lib/format";
+import { photoText } from "@/lib/events";
 import { site } from "@/lib/site";
 import { EventGallery } from "@/components/event-gallery";
 import { EventTabs } from "@/components/event-tabs";
@@ -86,7 +87,8 @@ function EventStory({ event, priority }: { event: HostedEvent; priority: boolean
 
   return (
     <article className="hosted-event">
-      <EventGallery title={event.title} photos={event.photos} priority={priority} />
+      <EventGallery title={event.title} photos={event.photos.map((p) => ({ ...p, alt: photoText(event, p).alt }))}
+        priority={priority} />
 
       <div className="hosted-copy">
         <div className="hosted-meta">
@@ -122,6 +124,10 @@ function EventStory({ event, priority }: { event: HostedEvent; priority: boolean
             ))}
           </ul>
         </div>
+
+        <Link className="hosted-link" href={`/events/${event.slug}`}>
+          Photos: share or download →
+        </Link>
 
         {event.post && (
           <Link className="hosted-link" href={`/blog/${event.post}`}>

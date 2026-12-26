@@ -12,6 +12,8 @@ Artificial life is a great rabbit hole: systems whose rules are trivial and whos
 
 These are notes from a discussion today, anchored by an interactive paper that runs all six systems live in the browser: [Artificial Life Is a Great Rabbit Hole](https://ftxr6kpvrx326.kimi.page/). It tours the classics roughly by implementation effort, and each one would make a great live demo at a meetup.
 
+![Eleven people standing together in a garden at the Thimphu Tech Meet artificial life discussion on 5 September 2026](/Meetups/09-2026/05-09-2026.jpeg)
+
 ## The six classics
 
 1. **Conway's Game of Life** — a grid, three rules, about thirty lines of code. Out come gliders, oscillators, glider guns, and eventually a Turing-complete computer.

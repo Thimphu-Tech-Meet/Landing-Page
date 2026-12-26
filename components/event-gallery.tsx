@@ -66,7 +66,7 @@ export function EventGallery({ title, photos, priority = false }: EventGalleryPr
             >
               <Image
                 src={photo.src}
-                alt=""
+                alt={photo.alt}
                 fill
                 sizes={
                   i === 0

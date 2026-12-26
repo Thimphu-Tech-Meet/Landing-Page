@@ -1,6 +1,8 @@
 ---
 title: "Thimphu Tech Meet begins"
 date: "2025-12-28"
+recap: thimphu-tech-meet-begins
+topics: ["local language models", "Ollama.cpp"]
 attended: 6
 talks:
   - "Mathew: my Ollama.cpp setup"

@@ -36,6 +36,9 @@ export async function generateMetadata({
   if (!post) return {};
 
   const { title, description, author, date, link } = post.frontmatter;
+  // Link previews use the post's first photo (SVG diagrams don't render there).
+  const photo = post.content.match(/!\[([^\]]*)\]\((\/[^)\s]+\.(?:jpe?g|png|webp))\)/i);
+  const images = photo ? [{ url: photo[2], alt: photo[1] }] : undefined;
 
   return {
     title,
@@ -51,11 +54,13 @@ export async function generateMetadata({
       publishedTime: date,
       authors: [author],
       url: `/blog/${slug}`,
+      images,
     },
     twitter: {
       card: "summary_large_image",
       title,
       description,
+      images,
     },
     // If the post points at an external resource, expose it to crawlers too.
     ...(link ? { other: { "external-link": link } } : {}),

@@ -59,7 +59,7 @@ function isInternal(href: string) {
 }
 
 function MeetupEvent({ meetup }: { meetup: Meetup }) {
-  const { title, date, dayUnknown, attended, online, talks, photos } = meetup.frontmatter;
+  const { title, date, dayUnknown, attended, online, talks, photos, recap } = meetup.frontmatter;
   const { day, monthShort, year } = dateParts(date);
   const stills = photos.filter((p) => p.kind === "photo").length;
   const videos = photos.length - stills;
@@ -152,6 +152,11 @@ function MeetupEvent({ meetup }: { meetup: Meetup }) {
             ))
           )}
         </div>
+        {recap && photos.length > 0 && (
+          <Link className="btn small recap-link" href={`/events/${recap}`}>
+            Photo recap: share or download →
+          </Link>
+        )}
       </div>
     </div>
   );

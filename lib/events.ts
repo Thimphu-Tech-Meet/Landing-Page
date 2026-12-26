@@ -1,3 +1,5 @@
+import { formatDate } from "./format";
+
 /**
  * Evenings the community has hosted with a guest, shown as photo stories on
  * the homepage and the Events page. The full write-up for each lives in
@@ -25,6 +27,7 @@ export interface HostedEvent {
   venue: string;
   summary: string;
   guests: EventGuest[];
+  topics: string[];
   /** Headcount line, e.g. "33 registered". */
   turnout?: string;
   /** First photo is the cover; the next three show in the mosaic. */
@@ -32,6 +35,15 @@ export interface HostedEvent {
   /** Slug of the matching post in content/. */
   post?: string;
   luma?: string;
+}
+
+/** Alt text and caption naming the event, venue, guests and topics. */
+export function photoText(event: HostedEvent, photo: EventPhoto) {
+  const guests = event.guests.map((g) => g.name).join(", ");
+  return {
+    alt: `${photo.alt}. ${event.title}, a ${event.format.toLowerCase()} at ${event.venue} with guests ${guests}, on ${event.topics.join(", ")}`,
+    caption: `${event.title} at ${event.venue}, ${formatDate(event.date)}. Guests: ${guests}. Topics: ${event.topics.join(", ")}.`,
+  };
 }
 
 const AI_ETHICS = "/Events/AI-Ethics-talk";
@@ -54,6 +66,7 @@ export const hostedEvents: HostedEvent[] = [
       { name: "Christopher Pitcher", role: "Innovation strategist" },
       { name: "Walker Barnard", role: "Grammy-winning cultural innovator" },
     ],
+    topics: ["responsible AI", "culture and spirituality", "the arts", "health and neurotech"],
     turnout: "43 registered",
     photos: [
       { src: `${AI_ETHICS}-9.jpg`, alt: "Group photo of around thirty attendees on a patterned rug in front of a stone wall" },
@@ -80,6 +93,7 @@ export const hostedEvents: HostedEvent[] = [
     guests: [
       { name: "Vijaykrishna Shetty", role: "Official Apple's partner for India · Investor" },
     ],
+    topics: ["AI funding", "deep-tech startups", "engineer to investor"],
     turnout: "Sold out · 33 registered",
     photos: [
       { src: `${INVESTOR}-2.jpg`, alt: "Group photo of around thirty attendees with Vijaykrishna Shetty in the centre" },

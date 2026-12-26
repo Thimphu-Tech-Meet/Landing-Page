@@ -47,6 +47,10 @@ export interface MeetupFrontmatter {
   /** Mark entries that were not in-person gatherings. */
   online?: boolean;
   talks: MeetupTalk[];
+  /** Clean slug; when set, the session gets a recap page at /events/<slug>. */
+  recap?: string;
+  /** Used in recap captions and alt text. */
+  topics: string[];
   photos: MeetupMedia[];
 }
 
@@ -135,6 +139,8 @@ export function getMeetupBySlug(slug: string): Meetup | null {
       rsvp: fm.rsvp ? String(fm.rsvp) : undefined,
       online: Boolean(fm.online),
       talks: normalizeTalks(fm.talks),
+      recap: fm.recap ? String(fm.recap) : undefined,
+      topics: Array.isArray(fm.topics) ? fm.topics.map(String) : [],
       photos: normalizePhotos(fm.photos),
     },
     content: content.trim(),

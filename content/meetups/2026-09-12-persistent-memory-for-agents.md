@@ -1,6 +1,8 @@
 ---
 title: "Persistent memory for AI agents"
 date: "2026-09-12"
+recap: persistent-memory-for-ai-agents
+topics: ["persistent memory", "AI coding agents"]
 attended: 10
 talks:
   - title: "Tashi Norbu: Persistent Memory Infrastructure for AI Agents"

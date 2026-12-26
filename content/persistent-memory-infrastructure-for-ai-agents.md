@@ -15,6 +15,8 @@ This project provides a **persistent memory infrastructure for AI coding agents*
 
 ---
 
+![Five people leaning in around a laptop in a stone-walled café as Tashi Norbu presents persistent memory for AI agents](/Meetups/09-2026/12-09-2026-Tashi-Norbu-Presentation-link-to-his-talk.jpeg)
+
 ## Architecture
 
 ```text
