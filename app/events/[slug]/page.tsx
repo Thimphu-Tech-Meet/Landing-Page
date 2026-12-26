@@ -107,8 +107,8 @@ export default async function RecapPage({ params }: RecapPageProps) {
           )}
 
           <aside className="share-prompt">
-            <b>Were you there?</b> Share or download your photo at full resolution.
-            The caption and a link back to thimphutechmeet.com come filled in.
+            <b>Spot yourself?</b> Tap “Post this photo” under it. Your post is already
+            written; pick where to share it.
           </aside>
 
           {photos.map((p, i) => (
@@ -123,9 +123,10 @@ export default async function RecapPage({ params }: RecapPageProps) {
               {p.kind === "photo" && (
                 <SharePhoto
                   src={p.src}
+                  alt={p.alt}
                   title={title}
-                  caption={`${title} with ${site.name}${venue ? ` at ${venue}` : ""}.`}
-                  url={`${site.url}/events/${slug}#photo-${i + 1}`}
+                  venue={venue}
+                  url={`${site.url}/events/${slug}/${i + 1}`}
                 />
               )}
             </figure>

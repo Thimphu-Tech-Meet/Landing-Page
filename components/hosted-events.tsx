@@ -87,7 +87,9 @@ function EventStory({ event, priority }: { event: HostedEvent; priority: boolean
 
   return (
     <article className="hosted-event">
-      <EventGallery title={event.title} photos={event.photos.map((p) => ({ ...p, alt: photoText(event, p).alt }))}
+      <EventGallery
+        title={event.title}
+        slug={event.slug} photos={event.photos.map((p) => ({ ...p, alt: photoText(event, p).alt }))}
         priority={priority} />
 
       <div className="hosted-copy">
@@ -126,7 +128,7 @@ function EventStory({ event, priority }: { event: HostedEvent; priority: boolean
         </div>
 
         <Link className="hosted-link" href={`/events/${event.slug}`}>
-          Photos: share or download →
+          All photos: post yours →
         </Link>
 
         {event.post && (

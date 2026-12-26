@@ -154,7 +154,7 @@ function MeetupEvent({ meetup }: { meetup: Meetup }) {
         </div>
         {recap && photos.length > 0 && (
           <Link className="btn small recap-link" href={`/events/${recap}`}>
-            Photo recap: share or download →
+            All photos: post yours →
           </Link>
         )}
       </div>
