@@ -37,7 +37,8 @@ export async function generateMetadata({
 
   const { title, description, author, date, link } = post.frontmatter;
   // Link previews use the post's first photo (SVG diagrams don't render there).
-  const photo = post.content.match(/!\[([^\]]*)\]\((\/[^)\s]+\.(?:jpe?g|png|webp))\)/i);
+  // Event write-ups keep their existing previews.
+  const photo = !isEventPost(post) && post.content.match(/!\[([^\]]*)\]\((\/[^)\s]+\.(?:jpe?g|png|webp))\)/i);
   const images = photo ? [{ url: photo[2], alt: photo[1] }] : undefined;
 
   return {

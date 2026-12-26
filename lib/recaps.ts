@@ -1,11 +1,14 @@
-import { hostedEvents, photoText } from "./events";
-import { getAllMeetups } from "./meetups";
+import { getAllMeetups, type Meetup } from "./meetups";
 import { formatDate } from "./format";
 
 /**
- * A photo recap at /events/<slug>: one page per hosted event, plus every
- * Saturday session whose markdown sets `recap: <slug>`.
+ * A photo recap at /meetups/<slug> for every session that has photos. The
+ * slug is the markdown file name without its date.
  */
+export function recapSlug(meetup: Meetup): string {
+  return meetup.slug.replace(/^\d{4}-\d{2}-\d{2}-/, "");
+}
+
 export interface RecapMedia {
   src: string;
   alt: string;
@@ -15,13 +18,12 @@ export interface RecapMedia {
 
 export interface Recap {
   slug: string;
+  /** Anchor of this session on the /meetups timeline. */
+  anchor: string;
   title: string;
   date: string;
-  /** e.g. "Fireside chat" or "Saturday session". */
-  format: string;
   venue?: string;
   summary: string;
-  guests: { name: string; role?: string }[];
   talks: { title: string; href?: string }[];
   topics: string[];
   photos: RecapMedia[];
@@ -36,66 +38,46 @@ function plainText(markdown: string): string {
     .trim();
 }
 
-function loadRecaps(): Recap[] {
-  const hosted: Recap[] = hostedEvents.map((e) => ({
-    slug: e.slug,
-    title: e.title,
-    date: e.date,
-    format: e.format,
-    venue: e.venue,
-    summary: e.summary,
-    guests: e.guests,
-    talks: [],
-    topics: e.topics,
-    photos: e.photos.map((p) => ({ src: p.src, kind: "photo", ...photoText(e, p) })),
-    writeUp: e.post ? `/blog/${e.post}` : undefined,
-  }));
+function toRecap(meetup: Meetup): Recap {
+  const { title, date, dayUnknown, location, talks, topics, photos } = meetup.frontmatter;
+  const where = location ? ` at ${location}` : "";
+  const about = topics.length ? `: ${topics.join(", ")}` : "";
+  const when = dayUnknown ? "" : `, ${formatDate(date)}`;
 
-  const sessions: Recap[] = [];
-  for (const meetup of getAllMeetups()) {
-    const { recap, title, date, dayUnknown, location, talks, topics, photos } =
-      meetup.frontmatter;
-    if (!recap || photos.length === 0) continue;
+  return {
+    slug: recapSlug(meetup),
+    anchor: meetup.slug,
+    title,
+    date,
+    venue: location,
+    summary: plainText(meetup.content.split(/\n\s*\n/)[0] ?? ""),
+    talks,
+    topics,
+    photos: photos.map((p) => ({
+      src: p.src,
+      kind: p.kind,
+      alt: `${p.alt ?? title}. ${title}, Thimphu Tech Meet${where}${about}`,
+      caption: `${p.caption ?? title} · ${title}${where}${when}`,
+    })),
+    writeUp: talks.find((t) => t.href?.startsWith("/"))?.href,
+  };
+}
 
-    const where = location ? ` at ${location}` : "";
-    const about = topics.length ? `: ${topics.join(", ")}` : "";
-    const when = dayUnknown ? "" : `, ${formatDate(date)}`;
-
-    sessions.push({
-      slug: recap,
-      title,
-      date,
-      format: "Saturday session",
-      venue: location,
-      summary: plainText(meetup.content.split(/\n\s*\n/)[0] ?? ""),
-      guests: [],
-      talks,
-      topics,
-      photos: photos.map((p) => ({
-        src: p.src,
-        kind: p.kind,
-        alt: `${p.alt ?? title}. ${title}, Thimphu Tech Meet${where}${about}`,
-        caption: `${p.caption ?? title} · ${title}${where}${when}`,
-      })),
-      writeUp: talks.find((t) => t.href?.startsWith("/"))?.href,
-    });
-  }
-
-  const all = [...hosted, ...sessions];
+/** Every session with photos, newest first. */
+export function getAllRecaps(): Recap[] {
+  const all = getAllMeetups()
+    .filter((m) => m.frontmatter.photos.length > 0)
+    .map(toRecap);
   const seen = new Set<string>();
   for (const { slug } of all) {
-    if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(slug) || seen.has(slug)) {
-      throw new Error(`Recap slug "${slug}" is invalid or used twice.`);
+    if (seen.has(slug)) {
+      throw new Error(`Two meetups share the recap slug "${slug}". Rename one file.`);
     }
     seen.add(slug);
   }
-  return all.sort((a, b) => b.date.localeCompare(a.date));
-}
-
-export function getAllRecaps(): Recap[] {
-  return loadRecaps();
+  return all;
 }
 
 export function getRecap(slug: string): Recap | undefined {
-  return loadRecaps().find((r) => r.slug === slug);
+  return getAllRecaps().find((r) => r.slug === slug);
 }

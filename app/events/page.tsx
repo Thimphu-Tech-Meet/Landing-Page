@@ -2,8 +2,6 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { getEventPosts } from "@/lib/posts";
 import { hostedEvents } from "@/lib/events";
-import { getAllRecaps } from "@/lib/recaps";
-import { formatDate } from "@/lib/format";
 import { PostList } from "@/components/post-list";
 import { HostedEvents } from "@/components/hosted-events";
 import { Reviews } from "@/components/reviews";
@@ -19,9 +17,6 @@ export const metadata: Metadata = {
 export default function EventsPage() {
   const featured = new Set(hostedEvents.map((e) => e.post));
   const others = getEventPosts().filter((post) => !featured.has(post.slug));
-
-  const hosted = new Set(hostedEvents.map((e) => e.slug));
-  const sessions = getAllRecaps().filter((r) => !hosted.has(r.slug));
 
   return (
     <>
@@ -45,24 +40,6 @@ export default function EventsPage() {
 
       <HostedEvents withIntro={false} withInvite priority />
       <Reviews />
-
-      {sessions.length > 0 && (
-        <section>
-          <div className="wrap">
-            <div className="section-head">
-              <h2>Saturday session recaps</h2>
-            </div>
-            <ul className="recap-links">
-              {sessions.map((r) => (
-                <li key={r.slug}>
-                  <Link href={`/events/${r.slug}`}>{r.title} →</Link>
-                  <span>{formatDate(r.date)}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </section>
-      )}
 
       {others.length > 0 && (
         <section>

@@ -1,7 +1,6 @@
 ---
 title: "Planning a hackathon"
 date: "2026-09-19"
-recap: planning-a-hackathon
 topics: ["Thimphu hackathon planning"]
 attended: 9
 photos:

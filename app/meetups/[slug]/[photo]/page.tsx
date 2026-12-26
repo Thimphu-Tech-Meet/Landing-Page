@@ -27,7 +27,7 @@ async function load(params: PhotoPageProps["params"]) {
   const { slug, photo } = await params;
   const recap = getRecap(slug);
   const media = recap?.photos[Number(photo) - 1];
-  return recap && media ? { recap, media, path: `/events/${slug}/${photo}` } : null;
+  return recap && media ? { recap, media, path: `/meetups/${slug}/${photo}` } : null;
 }
 
 export async function generateMetadata({ params }: PhotoPageProps): Promise<Metadata> {
@@ -63,7 +63,7 @@ export default async function PhotoPage({ params }: PhotoPageProps) {
     <section>
       <div className="wrap">
         <article className="article">
-          <Link href={`/events/${recap.slug}`} className="back">
+          <Link href={`/meetups/${recap.slug}`} className="back">
             ← All photos from this session
           </Link>
           <h1>{recap.title}</h1>

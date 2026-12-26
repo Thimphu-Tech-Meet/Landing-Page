@@ -1,7 +1,6 @@
 ---
 title: "Partnerships discussion"
 date: "2026-12-02"
-recap: partnerships-discussion
 topics: ["local partnerships", "open source"]
 photos:
   - src: "/Meetups/02-12-2026/Partnerships-discussion.jpeg"

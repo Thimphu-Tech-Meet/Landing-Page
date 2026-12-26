@@ -14,7 +14,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     lastModified: p.frontmatter.date,
   }));
   const recaps = getAllRecaps().map((r) => ({
-    url: `${site.url}/events/${r.slug}`,
+    url: `${site.url}/meetups/${r.slug}`,
     images: r.photos.filter((p) => p.kind === "photo").map((p) => `${site.url}${p.src}`),
   }));
   return [...pages, ...posts, ...recaps];

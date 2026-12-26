@@ -122,7 +122,6 @@ time: "14:00 – 17:00"          # optional, shown on the next-meetup card
 location: "Norzin Lam, Thimphu" # optional, shown on the next-meetup card
 going: 18                       # optional, RSVP count before the event
 attended: 22                    # optional, headcount after the event
-recap: "lightning-talks"        # optional, gives a notable session a photo recap at /events/<recap>
 topics: ["OCR", "agents"]       # optional, used in recap captions and alt text
 rsvp: "https://…"               # optional, where the RSVP button points
 talks:
@@ -139,7 +138,7 @@ photos:
 A short write-up of the session. Markdown and links work here.
 ```
 
-Recap pages let attendees share or download each photo, so write an `alt` that describes the scene and name the venue in `location`.
+Every session with photos gets a recap page at `/meetups/<file-name-without-date>`, where attendees can post each photo, so write an `alt` that describes the scene and name the venue in `location`.
 
 The first photo listed is used as the cover on the home page, so put the best one first.
 

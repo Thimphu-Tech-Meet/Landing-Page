@@ -8,8 +8,6 @@ const MOSAIC_SIZE = 4;
 
 interface EventGalleryProps {
   title: string;
-  /** Recap slug, used to link each photo to its shareable page. */
-  slug: string;
   photos: EventPhoto[];
   /** Load the cover eagerly when the gallery sits near the top of the page. */
   priority?: boolean;
@@ -20,7 +18,7 @@ interface EventGalleryProps {
  * viewer (native <dialog>, so Esc and focus trapping come for free) that
  * steps through every photo with arrows, keys or a swipe.
  */
-export function EventGallery({ title, slug, photos, priority = false }: EventGalleryProps) {
+export function EventGallery({ title, photos, priority = false }: EventGalleryProps) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const touchX = useRef<number | null>(null);
   const [index, setIndex] = useState<number | null>(null);
@@ -68,7 +66,7 @@ export function EventGallery({ title, slug, photos, priority = false }: EventGal
             >
               <Image
                 src={photo.src}
-                alt={photo.alt}
+                alt=""
                 fill
                 sizes={
                   i === 0
@@ -114,11 +112,6 @@ export function EventGallery({ title, slug, photos, priority = false }: EventGal
               <Image src={current.src} alt={current.alt} fill sizes="100vw" />
             </div>
           </div>
-        )}
-        {index !== null && (
-          <a className="btn primary ev-share" href={`/events/${slug}/${index + 1}`}>
-            Post this photo →
-          </a>
         )}
         <button type="button" className="ev-viewer-btn ev-close" onClick={close} aria-label="Close photos">
           ×

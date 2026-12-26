@@ -1,7 +1,6 @@
 ---
 title: "Hackathon discussion: day 3"
 date: "2026-11-28"
-recap: hackathon-discussion-day-3
 topics: ["hackathon planning"]
 attended: 12
 photos:

@@ -22,12 +22,7 @@ export async function generateMetadata({ params }: RecapPageProps): Promise<Meta
   if (!recap) return {};
 
   const title = `${recap.title}: photo recap`;
-  const names = recap.guests.map((g) => g.name).join(", ");
-  const description = [
-    recap.summary,
-    names && `With ${names}.`,
-    recap.venue && `At ${recap.venue}.`,
-  ]
+  const description = [recap.summary, recap.venue && `At ${recap.venue}.`]
     .filter(Boolean)
     .join(" ");
   const cover = recap.photos.find((p) => p.kind === "photo");
@@ -36,13 +31,13 @@ export async function generateMetadata({ params }: RecapPageProps): Promise<Meta
   return {
     title,
     description,
-    alternates: { canonical: `/events/${slug}` },
+    alternates: { canonical: `/meetups/${slug}` },
     openGraph: {
       type: "article",
       siteName: site.name,
       title,
       description,
-      url: `/events/${slug}`,
+      url: `/meetups/${slug}`,
       images,
     },
     twitter: { card: "summary_large_image", title, description, images },
@@ -54,17 +49,17 @@ export default async function RecapPage({ params }: RecapPageProps) {
   const recap = getRecap(slug);
   if (!recap) notFound();
 
-  const { title, date, format, venue, summary, guests, talks, topics, photos, writeUp } = recap;
+  const { anchor, title, date, venue, summary, talks, topics, photos, writeUp } = recap;
 
   return (
     <section>
       <div className="wrap">
         <article className="article">
-          <Link href="/events" className="back">
-            ← All events
+          <Link href={`/meetups#${anchor}`} className="back">
+            ← All meetups
           </Link>
 
-          <div className="eyebrow">{format} · Photo recap</div>
+          <div className="eyebrow">Meetup · Photo recap</div>
           <h1>{title}</h1>
 
           <div className="meta">
@@ -80,16 +75,6 @@ export default async function RecapPage({ params }: RecapPageProps) {
             <p>{summary}</p>
           </div>
 
-          {guests.length > 0 && (
-            <ul>
-              {guests.map((g) => (
-                <li key={g.name}>
-                  <b>{g.name}</b>
-                  {g.role && `, ${g.role}`}
-                </li>
-              ))}
-            </ul>
-          )}
           {talks.length > 0 && (
             <ul>
               {talks.map((t) => (
@@ -126,7 +111,7 @@ export default async function RecapPage({ params }: RecapPageProps) {
                   alt={p.alt}
                   title={title}
                   venue={venue}
-                  url={`${site.url}/events/${slug}/${i + 1}`}
+                  url={`${site.url}/meetups/${slug}/${i + 1}`}
                 />
               )}
             </figure>
