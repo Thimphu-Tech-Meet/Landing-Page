@@ -1,6 +1,7 @@
 ---
 title: "Planning a hackathon"
 date: "2026-09-19"
+topics: ["Thimphu hackathon planning"]
 attended: 9
 photos:
   - src: "/Meetups/19-09-2026/19-09-2026-we-are-discussing-a-hackathon.jpeg"

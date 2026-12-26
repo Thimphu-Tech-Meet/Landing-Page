@@ -47,6 +47,8 @@ export interface MeetupFrontmatter {
   /** Mark entries that were not in-person gatherings. */
   online?: boolean;
   talks: MeetupTalk[];
+  /** Used in recap captions and alt text. */
+  topics: string[];
   photos: MeetupMedia[];
 }
 
@@ -135,6 +137,7 @@ export function getMeetupBySlug(slug: string): Meetup | null {
       rsvp: fm.rsvp ? String(fm.rsvp) : undefined,
       online: Boolean(fm.online),
       talks: normalizeTalks(fm.talks),
+      topics: Array.isArray(fm.topics) ? fm.topics.map(String) : [],
       photos: normalizePhotos(fm.photos),
     },
     content: content.trim(),

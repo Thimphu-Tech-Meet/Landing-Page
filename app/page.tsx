@@ -5,6 +5,8 @@ import { dateParts, formatDateWithWeekday } from "@/lib/format";
 import { PostList } from "@/components/post-list";
 import { PhotoTile } from "@/components/photo-tile";
 import { site, weekly } from "@/lib/site";
+import { getRecap, recapSlug } from "@/lib/recaps";
+import { SharePhoto } from "@/components/share-photo";
 import { VenuePhoto } from "@/components/venue";
 import { SocialProof } from "@/components/social-proof";
 import { HostedEvents } from "@/components/hosted-events";
@@ -120,19 +122,32 @@ export default function HomePage() {
                 const when = m.frontmatter.dayUnknown
                   ? monthShort
                   : `${String(day).padStart(2, "0")} ${monthShort}`;
+                const recap = getRecap(recapSlug(m));
+                const cover = coverPhoto(m);
+                const n = m.frontmatter.photos.findIndex((p) => p === cover);
                 return (
-                  <Link
-                    key={m.slug}
-                    href={`/meetups#${m.slug}`}
-                    aria-label={m.frontmatter.title}
-                  >
-                    <PhotoTile
-                      media={coverPhoto(m)}
-                      index={i + 2}
-                      label={`${when} · ${m.frontmatter.title}`}
-                      sizes="(max-width: 639px) 100vw, (max-width: 899px) 50vw, 50vw"
-                    />
-                  </Link>
+                  <div key={m.slug}>
+                    <Link
+                      href={recap ? `/meetups/${recap.slug}` : `/meetups#${m.slug}`}
+                      aria-label={m.frontmatter.title}
+                    >
+                      <PhotoTile
+                        media={cover}
+                        index={i + 2}
+                        label={`${when} · ${m.frontmatter.title}`}
+                        sizes="(max-width: 639px) 100vw, (max-width: 899px) 50vw, 50vw"
+                      />
+                    </Link>
+                    {recap && cover && (
+                      <SharePhoto
+                        src={cover.src}
+                        alt={recap.photos[n].alt}
+                        title={recap.title}
+                        venue={recap.venue}
+                        url={`${site.url}/meetups/${recap.slug}/${n + 1}`}
+                      />
+                    )}
+                  </div>
                 );
               })}
             </div>

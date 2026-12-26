@@ -1,6 +1,7 @@
 ---
 title: "Hackathon discussion: day 3"
 date: "2026-11-28"
+topics: ["hackathon planning"]
 attended: 12
 photos:
   - src: "/Meetups/28-11-2026/Hackathon-Discussion-Day-3.jpeg"
